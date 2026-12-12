@@ -1,0 +1,64 @@
+<!doctype html><html lang="tr">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Sanaz Hatami Yönetim</title>
+  <style>
+body {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #faf8f4;
+  color: #38332e;
+  font: 16px Arial
+}
+button,input {
+  padding: 12px;
+  margin: 8px
+}
+button {
+  background: #8b704d;
+  color: white;
+  border: 0;
+  cursor: pointer
+}
+article {
+  padding: 15px;
+  border-bottom: 1px solid #cbb8a5
+}
+img {
+  width: 120px
+}
+</style><a href="index.html"
+  >← Siteye dön</a><h1>Yönetim paneli · Demo</h1>
+  <p>Veriler yalnızca bu tarayıcıda saklanır. Bu panel gerçek giriş güvenliği içermez.</p>
+  <h2>Galeri</h2>
+  <form id="upload"><input id="title" placeholder="Fotoğraf açıklaması" required
+    ><input id="file" type="file" accept="image/*" required
+    ><button
+    >Fotoğraf ekle</button></form>
+  <div id="photos"></div>
+  <h2>Yorumlar</h2>
+  <div id="reviews"></div>
+  <script>
+const read = k => JSON.parse(localStorage.getItem(k) || '[]'), save = (k, a) => { localStorage.setItem(k, JSON.stringify(a)); render(); }, node = (t, s) => { let n = document.createElement(t); n.textContent = s; return n; }, btn = (s, f) => { let b = node('button', s); b.onclick = f; return b; };
+function render() { for (let [k, id] of [['shPhotos', 'photos'], ['shReviews', 'reviews']]) {
+    let a = read(k), d = document.getElementById(id);
+    d.replaceChildren();
+    a.forEach((x, i) => { let n = node('article', k === 'shPhotos' ? x.title : x.name + ' · ' + x.rating + ' ★ · ' + x.message); if (k === 'shPhotos') {
+        let im = document.createElement('img');
+        im.src = x.src;
+        n.append(im);
+    }
+    else
+        n.append(btn(x.approved ? 'Yayından kaldır' : 'Onayla', () => { a[i].approved = !a[i].approved; save(k, a); })); n.append(btn('Sil', () => { a.splice(i, 1); save(k, a); })); d.append(n); });
+} }
+render();
+document.querySelector('#upload').onsubmit = e => { e.preventDefault(); let f = document.querySelector('#file').files[0], title = document.querySelector('#title').value, r = new FileReader(); r.onload = () => { let a = read('shPhotos'); a.push({ title, src: r.result }); try {
+    save('shPhotos', a);
+    e.target.reset();
+}
+catch {
+    alert('Depolama dolu. Daha küçük fotoğraf seçin.');
+} }; r.readAsDataURL(f); };
+</script>
+</html>

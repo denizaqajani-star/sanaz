@@ -1,0 +1,1069 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap">
+<style>
+.hero h1 {
+  font-family: "Playfair Display",Georgia,serif;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.18
+}
+</style>
+<style id="beauty-glow">
+.hero .beauty-photo {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1;
+  z-index: 1
+}
+.hero .beauty-photo img {
+  width: 100%;
+  height: 100%
+}
+.beauty-glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  z-index: 2;
+  pointer-events: none
+}
+.beauty-glow:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 53% 48%,rgba(255,235,204,.26),transparent 13%),radial-gradient(ellipse at 75% 53%,rgba(255,239,214,.22),transparent 10%);
+  mix-blend-mode: screen;
+  animation: skin-glow 5s ease-in-out infinite alternate
+}
+.beauty-glow:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg,transparent 35%,rgba(255,245,225,.13) 49%,transparent 63%);
+  transform: translateX(-110%);
+  animation: light-sweep 9s ease-in-out infinite
+}
+.beauty-glow svg {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  transform: translate(-50%,-50%);
+  color: #fff6df;
+  filter: drop-shadow(0 0 4px #ffe4b3);
+  opacity: 0;
+  animation: face-twinkle 4.8s ease-in-out infinite;
+  animation-delay: var(--d)
+}
+@keyframes skin-glow {
+  from {
+    opacity: .25
+  }
+  to {
+    opacity: .85
+  }
+}
+@keyframes face-twinkle {
+  0%,100%,55% {
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(.45)
+  }
+  25% {
+    opacity: .92;
+    transform: translate(-50%,-50%) scale(1)
+  }
+}
+@keyframes light-sweep {
+  0%,65% {
+    transform: translateX(-110%)
+  }
+  90%,100% {
+    transform: translateX(110%)
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .beauty-glow:before {
+    animation: none;
+    opacity: .35
+  }
+  .beauty-glow:after,.beauty-glow svg {
+    animation: none;
+    opacity: 0
+  }
+}
+</style>
+<!DOCTYPE html>
+<html lang="tr">
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Sanaz Hatami | Kalıcı Makyaj İstanbul</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+:root {
+  --ivory: #faf8f4;
+  --ink: #38332e;
+  --gold: #94764e;
+  --line: #e8dfd3
+}
+* {
+  box-sizing: border-box
+}
+html {
+  scroll-behavior: smooth
+}
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font: 16px/1.65 'DM Sans',Arial,sans-serif
+}
+a {
+  color: inherit;
+  text-decoration: none
+}
+header,section,footer {
+  padding: 42px clamp(20px,6vw,90px)
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: #fff;
+  border-radius: 28px;
+  margin: 14px auto;
+  max-width: 1400px;
+  padding: 18px 32px;
+  border: 1px solid var(--line)
+}
+nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 600
+}
+.brand {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.2
+}
+.small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  color: #806442;
+  text-transform: uppercase
+}
+h1,h2,h3 {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  margin: 12px 0 18px
+}
+h1 {
+  font-size: clamp(38px,5.5vw,76px)
+}
+h1 i {
+  font-style: normal;
+  color: var(--gold)
+}
+h2 {
+  font-size: clamp(30px,4vw,48px)
+}
+h3 {
+  font-size: 23px
+}
+p {
+  color: #625b52
+}
+main {
+  max-width: 1440px;
+  margin: auto
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 48px;
+  align-items: center;
+  background: #eee7dc;
+  border-radius: 36px;
+  margin: 24px clamp(12px,3vw,44px);
+  padding: clamp(24px,5vw,70px);
+  min-height: 430px
+}
+.hero p {
+  max-width: 520px
+}
+.portrait {
+  background: #e3d5c3;
+  border-radius: 30px;
+  padding: 14px;
+  max-width: 390px;
+  width: 100%;
+  margin: auto
+}
+.portrait img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 22px
+}
+.portrait p {
+  text-align: center;
+  margin: 12px 0 2px
+}
+.btn,button,.floating {
+  display: inline-block;
+  background: #806442;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 23px;
+  font: 600 14px 'DM Sans',Arial,sans-serif;
+  cursor: pointer
+}
+.btn:hover,button:hover,.floating:hover {
+  background: #604b34
+}
+.strip {
+  margin: 0 clamp(12px,3vw,44px);
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  text-align: center;
+  padding: 18px;
+  font-size: 12px;
+  letter-spacing: .08em
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px
+}
+.tile {
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 26px
+}
+.tile span {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 700
+}
+.tile a {
+  font-size: 14px;
+  font-weight: 700;
+  color: #806442
+}
+.service-detail,#galeri,.dark {
+  background: #eee7dc!important;
+  border-radius: 32px;
+  margin: 12px clamp(12px,3vw,44px)
+}
+.placeholder {
+  min-height: 230px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+  background: #e3d5c3;
+  border-radius: 24px;
+  color: #6c5943
+}
+.gallery img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 24px
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px
+}
+.split form,#reviews {
+  background: #fff;
+  padding: 25px;
+  border-radius: 26px;
+  border: 1px solid var(--line)
+}
+input,textarea,select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8cbb9;
+  border-radius: 14px;
+  background: #faf8f4;
+  color: var(--ink);
+  font: inherit;
+  margin: 6px 0 12px
+}
+label {
+  display: block;
+  font-size: 13px
+}
+details {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin: 10px 0
+}
+summary {
+  cursor: pointer;
+  font-weight: 600
+}
+footer {
+  background: #e8dfd3;
+  border-radius: 32px 32px 0 0
+}
+.contactline {
+  text-align: center;
+  padding: 8px;
+  background: #e8dfd3;
+  font-size: 13px
+}
+.floating {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  box-shadow: 0 5px 24px #392a2333
+}
+.muted {
+  font-size: 13px
+}
+#booking button {
+  background: #806442!important
+}
+#reviews article {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0
+}
+.service-art {
+  height: 115px;
+  border-radius: 18px;
+  background: #f0e7da;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  color: #94764e
+}
+.service-art svg {
+  width: 72px;
+  height: 72px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+@media(max-width:760px) {
+  header {
+    margin: 10px 12px;
+    padding: 16px;
+    gap: 12px
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    gap: 15px;
+    font-size: 13px
+  }
+  .hero,.split {
+    grid-template-columns: 1fr;
+    gap: 24px
+  }
+  .hero {
+    min-height: 0
+  }
+  .portrait {
+    max-width: 300px
+  }
+  section {
+    padding: 34px 20px
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fit,minmax(145px,1fr))
+  }
+  .tile {
+    padding: 18px
+  }
+  footer {
+    padding-bottom: 90px
+  }
+  .floating {
+    right: 12px;
+    bottom: 12px
+  }
+  .hero .btn {
+    margin-bottom: 10px
+  }
+}
+a:focus-visible,button:focus-visible {
+  outline: 2px solid #806442;
+  outline-offset: 4px
+}
+</style>
+  <style>
+.portrait {
+  background: transparent!important;
+  padding: 0!important
+}
+.portrait img {
+  border-radius: 50%!important;
+  outline: 1px solid #b59a76;
+  outline-offset: 9px
+}
+.petal-halo {
+  height: 155px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 4%;
+  background: radial-gradient(ellipse at center,#e9d8bc66,transparent 70%);
+  border-radius: 40px;
+  pointer-events: none
+}
+.petal-halo svg {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  color: #b59a76;
+  opacity: .65;
+  animation: petalDrift 7s ease-in-out infinite alternate;
+  animation-delay: var(--d)
+}
+@keyframes petalDrift {
+  from {
+    transform: translate(-8px,12px) rotate(-15deg);
+    opacity: .25
+  }
+  to {
+    transform: translate(12px,-15px) rotate(35deg);
+    opacity: .8
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .petal-halo svg {
+    animation: none
+  }
+}
+@media(max-width:600px) {
+  .petal-halo {
+    height: 100px
+  }
+}
+</style>
+  <style>
+.hero .portrait {
+  position: relative;
+  isolation: isolate;
+  max-width: 440px;
+  padding: 30px!important
+}
+.hero .portrait img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  outline-offset: 5px
+}
+.hero .portrait p {
+  position: relative;
+  z-index: 1
+}
+.hero .portrait-halo {
+  position: absolute;
+  inset: -12px -20px 10px;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  z-index: 0;
+  background: radial-gradient(ellipse,#d6bc8970 0%,#e9d8bc44 50%,transparent 75%)
+}
+.hero .portrait-halo svg {
+  opacity: .8;
+  color: #a98b60
+}
+.hero {
+  overflow: hidden
+}
+@media(max-width:600px) {
+  .hero .portrait {
+    max-width: 320px;
+    padding: 24px!important
+  }
+  .hero .portrait-halo {
+    inset: -5px -8px 8px;
+    height: auto
+  }
+}
+</style>
+  <div class="contactline">İstanbul · <a href="https://wa.me/905549609298">WhatsApp: +90 554 960 92 98</a></div>
+  <header><a class="brand" href="#"
+    >SANAZ HATAMI <div class="small">Beauty &amp; PMU</div></a><nav><a href="#hizmet"
+      >Hizmetler</a><a href="#galeri"
+      >Galeri</a><a href="#hakkinda"
+      >Hakkımda</a><a href="#yorum"
+      >Yorumlar</a></nav><a class="btn" href="#randevu"
+    >Randevu al ↗</a></header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="small">İstanbul · Kalıcı makyaj &amp; cilt bakımı</div>
+        <h1>İstanbul’da<br/><i
+          >kalıcı makyaj</i> ve cilt bakımı</h1>
+        <p>Size özel tasarım, zarif dokunuşlar ve doğal görünüm. Kendinize ayırdığınız bu an, yalnızca size ait.</p><a class="btn" href="https://wa.me/905549609298"
+        >WhatsApp’tan randevu al ↗</a> <a href="#hizmet">Hizmetleri keşfet ↓</a></div>
+      <div class="portrait">
+        <div aria-hidden="true" class="petal-halo portrait-halo"><svg style="--x:95.0%;--y:46.0%;--s:12px;--d:0.00s" viewbox="0 0 32 32"
+          ><g fill="none" stroke="currentColor" stroke-width=".9"
+            ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+              ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+              ></circle></g></svg><svg style="--x:93.3%;--y:57.3%;--s:16px;--d:-0.47s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+            ></path></svg><svg style="--x:88.4%;--y:67.8%;--s:20px;--d:-0.94s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+            ></path></svg><svg style="--x:80.7%;--y:76.7%;--s:24px;--d:-1.41s" viewbox="0 0 32 32"
+          ><g fill="none" stroke="currentColor" stroke-width=".9"
+            ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+              ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+              ></circle></g></svg><svg style="--x:70.7%;--y:83.3%;--s:28px;--d:-1.88s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+            ></path></svg><svg style="--x:59.2%;--y:87.1%;--s:12px;--d:-2.35s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+            ></path></svg><svg style="--x:46.9%;--y:87.9%;--s:16px;--d:-2.82s" viewbox="0 0 32 32"
+          ><g fill="none" stroke="currentColor" stroke-width=".9"
+            ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+              ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+              ></circle></g></svg><svg style="--x:34.9%;--y:85.6%;--s:20px;--d:-3.29s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+            ></path></svg><svg style="--x:24.0%;--y:80.3%;--s:24px;--d:-3.76s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+            ></path></svg><svg style="--x:15.1%;--y:72.5%;--s:28px;--d:-4.23s" viewbox="0 0 32 32"
+          ><g fill="none" stroke="currentColor" stroke-width=".9"
+            ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+              ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+              ></circle></g></svg><svg style="--x:8.7%;--y:62.7%;--s:12px;--d:-4.70s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+            ></path></svg><svg style="--x:5.4%;--y:51.7%;--s:16px;--d:-5.17s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+            ></path></svg><svg style="--x:5.4%;--y:40.3%;--s:20px;--d:-5.64s" viewbox="0 0 32 32"
+          ><g fill="none" stroke="currentColor" stroke-width=".9"
+            ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+              ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+              ></circle></g></svg><svg style="--x:8.7%;--y:29.3%;--s:24px;--d:-6.11s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+            ></path></svg><svg style="--x:15.1%;--y:19.5%;--s:28px;--d:-6.58s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+            ></path></svg><svg style="--x:24.0%;--y:11.7%;--s:12px;--d:-7.05s" viewbox="0 0 32 32"
+          ><g fill="none" stroke="currentColor" stroke-width=".9"
+            ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+              ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+              ></circle></g></svg><svg style="--x:34.9%;--y:6.4%;--s:16px;--d:-7.52s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+            ></path></svg><svg style="--x:46.9%;--y:4.1%;--s:20px;--d:-7.99s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+            ></path></svg><svg style="--x:59.2%;--y:4.9%;--s:24px;--d:-8.46s" viewbox="0 0 32 32"
+          ><g fill="none" stroke="currentColor" stroke-width=".9"
+            ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+              ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+              ></circle></g></svg><svg style="--x:70.7%;--y:8.7%;--s:28px;--d:-8.93s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+            ></path></svg><svg style="--x:80.7%;--y:15.3%;--s:12px;--d:-9.40s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+            ></path></svg><svg style="--x:88.4%;--y:24.2%;--s:16px;--d:-9.87s" viewbox="0 0 32 32"
+          ><g fill="none" stroke="currentColor" stroke-width=".9"
+            ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+              ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+              ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+              ></circle></g></svg><svg style="--x:93.3%;--y:34.7%;--s:20px;--d:-10.34s" viewbox="0 0 32 32"
+          ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+            ></path></svg></div>
+        <div class="beauty-photo"><img alt="Sanaz Hatami" src="sanaz.jpg"/
+          ><div class="beauty-glow" aria-hidden="true"><svg viewBox="0 0 24 24" style="--x:49%;--y:48%;--s:15px;--d:0s"
+            ><path fill="currentColor" d="M12 0 Q13 10 24 12 Q13 13 12 24 Q10 13 0 12 Q10 10 12 0Z"/
+              ></svg><svg viewBox="0 0 24 24" style="--x:53%;--y:51%;--s:8px;--d:-1.5s"
+            ><path fill="currentColor" d="M12 0 Q13 10 24 12 Q13 13 12 24 Q10 13 0 12 Q10 10 12 0Z"/
+              ></svg><svg viewBox="0 0 24 24" style="--x:76%;--y:53%;--s:13px;--d:-2.2s"
+            ><path fill="currentColor" d="M12 0 Q13 10 24 12 Q13 13 12 24 Q10 13 0 12 Q10 10 12 0Z"/
+              ></svg><svg viewBox="0 0 24 24" style="--x:72%;--y:48%;--s:7px;--d:-0.8s"
+            ><path fill="currentColor" d="M12 0 Q13 10 24 12 Q13 13 12 24 Q10 13 0 12 Q10 10 12 0Z"/
+              ></svg><svg viewBox="0 0 24 24" style="--x:57%;--y:36%;--s:9px;--d:-3.4s"
+            ><path fill="currentColor" d="M12 0 Q13 10 24 12 Q13 13 12 24 Q10 13 0 12 Q10 10 12 0Z"/
+              ></svg><svg viewBox="0 0 24 24" style="--x:68%;--y:30%;--s:7px;--d:-2.8s"
+            ><path fill="currentColor" d="M12 0 Q13 10 24 12 Q13 13 12 24 Q10 13 0 12 Q10 10 12 0Z"/
+              ></svg><svg viewBox="0 0 24 24" style="--x:47%;--y:52%;--s:6px;--d:-3.8s"
+            ><path fill="currentColor" d="M12 0 Q13 10 24 12 Q13 13 12 24 Q10 13 0 12 Q10 10 12 0Z"/
+              ></svg></div>
+        </div>
+        <p class="small">Sanaz Hatami · Uzman &amp; Eğitmen</p>
+      </div>
+    </section>
+    <div class="strip">DOĞAL GÖRÜNÜM　 ·　 KİŞİYE ÖZEL TASARIM　 ·　 İSTANBUL</div>
+    <section id="hizmet">
+      <div class="small">01 / Uzmanlık alanları</div>
+      <h2>Hizmetlerimiz</h2>
+      <div class="grid">
+        <article class="tile">
+          <div aria-hidden="true" class="service-art"><svg viewbox="0 0 72 72"
+            ><path d="M8 39 Q28 12 62 30 Q35 25 12 43 M14 39l9-9m1 5 9-9m1 6 9-7"
+              ></path></svg></div><span
+          >01 / BROWS</span><h3>Microblading</h3>
+          <p>Yüz hatlarınıza uygun, doğal görünümlü kaş tasarımı.</p><a href="#uygulama"
+          >Detaylı bilgi ↗</a></article>
+        <article class="tile">
+          <div aria-hidden="true" class="service-art"><svg viewbox="0 0 72 72"
+            ><path d="M8 36 Q22 20 36 30 Q49 20 64 36 Q36 61 8 36Z M8 36 Q36 42 64 36"
+              ></path></svg></div><span
+          >02 / LIPS</span><h3>Dudak Renklendirme</h3>
+          <p>Dudak tonunuza uyumlu, yumuşak renk dokunuşları.</p><a href="#uygulama"
+          >Detaylı bilgi ↗</a></article>
+        <article class="tile">
+          <div aria-hidden="true" class="service-art"><svg viewbox="0 0 72 72"
+            ><path d="M36 8 Q13 36 19 49 Q36 67 53 49 Q59 36 36 8Z M27 46q3 7 10 8"
+              ></path></svg></div><span
+          >03 / SKIN</span><h3>Cilt Bakımı</h3>
+          <p>Cildinizin ihtiyaçlarına göre planlanan bakım deneyimi.</p><a href="#uygulama"
+          >Detaylı bilgi ↗</a></article>
+        <article class="tile">
+          <div aria-hidden="true" class="service-art"><svg viewbox="0 0 72 72"
+            ><path d="M36 9l5 18 18 5-18 5-5 18-5-18-18-5 18-5Z M57 8v14m-7-7h14"
+              ></path></svg></div><span
+          >04 / PMU</span><h3>Kalıcı Makyaj</h3>
+          <p>Kişisel tarzınızı yansıtan kalıcı makyaj uygulamaları.</p><a href="#uygulama"
+          >Detaylı bilgi ↗</a></article>
+      </div>
+    </section>
+    <section class="service-detail" id="uygulama">
+      <div class="small">Uygulama rehberi</div>
+      <h2>Güzelliğe kişisel bir yaklaşım.</h2>
+      <div class="grid">
+        <article class="tile">
+          <h3>Microblading</h3>
+          <p>Kaş formu, yüz hatları ve doğal kıl görünümü dikkate alınarak tasarlanır.</p><a href="https://wa.me/905549609298?text=Merhaba%2C%20microblading%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+          >WhatsApp'tan bilgi al ↗</a></article>
+        <article class="tile">
+          <h3>Dudak Renklendirme</h3>
+          <p>Doğal dudak tonunu destekleyen pigment ve renk seçenekleri kişiye göre değerlendirilir.</p><a href="https://wa.me/905549609298?text=Merhaba%2C%20dudak%20renklendirme%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+          >WhatsApp'tan bilgi al ↗</a></article>
+        <article class="tile">
+          <h3>Cilt Bakımı</h3>
+          <p>Cilt tipi ve ihtiyaçlarına göre uygun bakım seçenekleri belirlenir.</p><a href="https://wa.me/905549609298?text=Merhaba%2C%20cilt%20bak%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+          >WhatsApp'tan bilgi al ↗</a></article>
+      </div>
+      <h3>Uygulama süreci</h3>
+      <div class="grid">
+        <div class="tile">01 · Ön görüşme ve ihtiyaçların değerlendirilmesi</div>
+        <div class="tile">02 · Kişiye özel tasarım ve uygulama planı</div>
+        <div class="tile">03 · Bakım önerileri ve gerekli takip planı</div>
+      </div>
+      <p><a class="btn" href="https://wa.me/905549609298"
+        >Ön görüşme için yazın ↗</a></p>
+    </section>
+    <div aria-hidden="true" class="petal-halo"><svg style="--x:58.0%;--y:48.0%;--s:9px;--d:-0.00s" viewbox="0 0 32 32"
+      ><g fill="none" stroke="currentColor" stroke-width=".9"
+        ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+          ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+          ></circle></g></svg><svg style="--x:42.9%;--y:54.8%;--s:16px;--d:-0.47s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+        ></path></svg><svg style="--x:51.0%;--y:36.0%;--s:23px;--d:-0.94s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+        ></path></svg><svg style="--x:57.9%;--y:59.1%;--s:30px;--d:-1.41s" viewbox="0 0 32 32"
+      ><g fill="none" stroke="currentColor" stroke-width=".9"
+        ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+          ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+          ></circle></g></svg><svg style="--x:35.6%;--y:45.2%;--s:14px;--d:-1.88s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+        ></path></svg><svg style="--x:63.7%;--y:38.3%;--s:21px;--d:-2.35s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+        ></path></svg><svg style="--x:45.3%;--y:67.3%;--s:28px;--d:-2.82s" viewbox="0 0 32 32"
+      ><g fill="none" stroke="currentColor" stroke-width=".9"
+        ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+          ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+          ></circle></g></svg><svg style="--x:41.0%;--y:28.5%;--s:12px;--d:-3.29s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+        ></path></svg><svg style="--x:69.9%;--y:56.2%;--s:19px;--d:-3.76s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+        ></path></svg><svg style="--x:28.9%;--y:57.9%;--s:26px;--d:-4.23s" viewbox="0 0 32 32"
+      ><g fill="none" stroke="currentColor" stroke-width=".9"
+        ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+          ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+          ></circle></g></svg><svg style="--x:60.4%;--y:22.6%;--s:10px;--d:-4.70s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+        ></path></svg><svg style="--x:57.8%;--y:76.6%;--s:17px;--d:-5.17s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+        ></path></svg><svg style="--x:26.0%;--y:31.9%;--s:24px;--d:-5.64s" viewbox="0 0 32 32"
+      ><g fill="none" stroke="currentColor" stroke-width=".9"
+        ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+          ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+          ></circle></g></svg><svg style="--x:78.8%;--y:40.7%;--s:31px;--d:-6.11s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+        ></path></svg><svg style="--x:32.1%;--y:77.4%;--s:15px;--d:-6.58s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+        ></path></svg><svg style="--x:45.8%;--y:10.3%;--s:22px;--d:-7.05s" viewbox="0 0 32 32"
+      ><g fill="none" stroke="currentColor" stroke-width=".9"
+        ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+          ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+          ></circle></g></svg><svg style="--x:76.3%;--y:73.8%;--s:29px;--d:-7.52s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+        ></path></svg><svg style="--x:14.0%;--y:49.6%;--s:13px;--d:-7.99s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+        ></path></svg><svg style="--x:76.7%;--y:19.8%;--s:20px;--d:-8.46s" viewbox="0 0 32 32"
+      ><g fill="none" stroke="currentColor" stroke-width=".9"
+        ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+          ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+          ></circle></g></svg><svg style="--x:48.2%;--y:88.0%;--s:27px;--d:-8.93s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+        ></path></svg><svg style="--x:23.8%;--y:17.3%;--s:11px;--d:-9.40s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q17 14 29 16 Q17 17 16 29 Q14 17 3 16 Q14 14 16 3Z" fill="currentColor"
+        ></path></svg><svg style="--x:92.3%;--y:53.4%;--s:18px;--d:-9.87s" viewbox="0 0 32 32"
+      ><g fill="none" stroke="currentColor" stroke-width=".9"
+        ><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(0 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(72 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(144 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(216 16 16)"
+          ></ellipse><ellipse cx="16" cy="9" rx="4" ry="7" transform="rotate(288 16 16)"
+          ></ellipse><circle cx="16" cy="16" fill="currentColor" r="2"
+          ></circle></g></svg><svg style="--x:13.6%;--y:70.8%;--s:25px;--d:-10.34s" viewbox="0 0 32 32"
+      ><path d="M16 3 Q31 12 16 29 Q1 12 16 3Z" fill="currentColor" opacity=".55"
+        ></path></svg></div>
+    <section id="galeri" style="background:#eee2d4">
+      <div class="small">02 / Portfolyo</div>
+      <h2>Fotoğraf galerisi</h2>
+      <p>Uygulama fotoğrafları ve öncesi / sonrası sonuçları.</p>
+      <div class="grid gallery" id="gallery"></div>
+    </section>
+    <section class="split" id="hakkinda">
+      <div>
+        <div class="small">03 / Tanışalım</div>
+        <h2>Merhaba, ben Sanaz.</h2>
+      </div>
+      <div>
+        <p>Kalıcı makyaj ve cilt bakımı alanında uzman ve eğitmen olarak doğal güzelliği ön plana çıkaran, kişiye özel tasarımlara odaklanıyorum.</p><a href="https://www.instagram.com/saanazhatami/"
+        >Instagram · @saanazhatami ↗</a></div>
+    </section>
+    <section id="yorum">
+      <div class="small">04 / Misafir deneyimleri</div>
+      <h2>Müşteri yorumları</h2>
+      <div class="split">
+        <div id="reviews"></div>
+        <form id="review"><label
+          >Adınız<input maxlength="60" name="name" required=""/></label><label
+          >Hizmet<select name="service"><option
+              >Microblading</option><option
+              >Dudak Renklendirme</option><option
+              >Cilt Bakımı</option><option
+              >Kalıcı Makyaj</option></select></label><label
+          >Puan<select name="rating"><option value="5"
+              >★★★★★</option><option value="4"
+              >★★★★</option><option value="3"
+              >★★★</option><option value="2"
+              >★★</option><option value="1"
+              >★</option></select></label><label
+          >Deneyiminiz<textarea maxlength="1500" name="message" required=""></textarea></label><label
+          ><input required="" style="width:auto" type="checkbox"/
+            > Yorumumun adımla yayınlanmasını kabul ediyorum.</label><button
+          >Yorum gönder</button><p id="notice" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <section class="dark split" id="randevu">
+      <div>
+        <div class="small">05 / Randevu</div>
+        <h2>Kendinize bir an ayırın.</h2>
+        <p>İstanbul · Randevu ve bilgi için bize ulaşın.</p>
+      </div>
+      <form id="booking"><label
+        >Adınız<input name="name" required=""/></label><label
+        >Hizmet<select name="service"><option
+            >Microblading</option><option
+            >Dudak Renklendirme</option><option
+            >Cilt Bakımı</option><option
+            >Kalıcı Makyaj</option></select></label><label
+        >Tercih ettiğiniz tarih<input name="date" required="" type="date"/></label><button style="background:#392a23"
+        >Mesajı hazırla ↗</button><p class="muted">Talebinizi WhatsApp üzerinden iletin. Randevu onayına bağlıdır.</p>
+      </form>
+    </section>
+    <section>
+      <h2>Sıkça sorulan sorular</h2>
+      <details>
+        <summary>Hangi uygulama bana uygun?</summary>İhtiyaçlarınız ve cilt özellikleriniz ön görüşmede değerlendirilir.</details>
+      <details>
+        <summary>Nasıl randevu alabilirim?</summary>WhatsApp üzerinden hizmet ve tarih tercihinizi iletebilirsiniz.</details>
+      <details>
+        <summary>Kalıcı makyaj ne kadar dayanır?</summary>Kalıcılık uygulama türüne, cilt özelliklerine ve bakım alışkanlıklarına göre değişir.</details>
+      <details>
+        <summary>İyileşme sürecinde nelere dikkat etmeliyim?</summary>Uygulamaya özel bakım talimatlarını uzmanınızdan alın.</details>
+      <details>
+        <summary>Herkes kalıcı makyaj yaptırabilir mi?</summary>Sağlık durumunuz ve kullandığınız ilaçlar ön görüşmede değerlendirilmelidir.</details>
+    </section>
+  </main>
+  <footer>
+    <div class="brand">SANAZ HATAMI</div>
+    <p>Kalıcı Makyaj · Cilt Bakımı · İstanbul</p><a href="https://www.instagram.com/saanazhatami/"
+    >Instagram ↗</a> · <a href="tel:+905549609298">+90 554 960 92 98</a> · <a href="admin.html">Yönetim (demo)</a></footer><a aria-label="WhatsApp ile iletişim" class="floating" href="https://wa.me/905549609298"
+  >WhatsApp ↗</a><script>
+const read = k => JSON.parse(localStorage.getItem(k) || '[]');
+const el = (tag, text) => { let e = document.createElement(tag); e.textContent = text; return e; };
+function render() { let g = document.querySelector('#gallery'); g.replaceChildren(); let photos = read('shPhotos'); if (!photos.length) {
+    for (let t of ['Kaş tasarımı', 'Dudak renklendirme', 'Cilt bakımı']) {
+        let p = el('div', t + ' · Fotoğraf yakında');
+        p.className = 'placeholder';
+        g.append(p);
+    }
+} photos.forEach(p => { let a = document.createElement('article'), i = document.createElement('img'); i.src = p.src; i.alt = p.title; a.append(i, el('p', p.title)); g.append(a); }); let r = document.querySelector('#reviews'); r.replaceChildren(); let list = read('shReviews').filter(x => x.approved); if (!list.length)
+    r.append(el('p', 'Henüz yayınlanmış yorum yok. İlk deneyimi siz paylaşın.')); list.forEach(x => { let a = document.createElement('article'); a.append(el('div', '★'.repeat(Number(x.rating))), el('p', x.message), el('strong', x.name + ' · ' + x.service)); r.append(a); }); }
+render();
+document.querySelector('#review').onsubmit = e => { e.preventDefault(); let a = read('shReviews'); a.push({ ...Object.fromEntries(new FormData(e.target)), approved: false }); localStorage.setItem('shReviews', JSON.stringify(a)); e.target.reset(); document.querySelector('#notice').textContent = 'Yorumunuz bu demo tarayıcısında onay bekliyor.'; };
+document.querySelector('#booking').onsubmit = async (e) => { e.preventDefault(); let d = Object.fromEntries(new FormData(e.target)); let msg = `Merhaba, ben ${d.name}. ${d.service} için ${d.date} tarihinde randevu almak istiyorum.`; location.href = 'https://wa.me/905549609298?text=' + encodeURIComponent(msg); };
+</script>
+  <style id="glass-floral-v10">
+body {
+  background: radial-gradient(ellipse at 12% 12%,#e8d8c477,transparent 38%),radial-gradient(ellipse at 85% 48%,#e9d7bd66,transparent 45%),#faf8f4;
+  background-attachment: fixed
+}
+header,.hero,.tile,.strip,.service-detail,#galeri,.dark,.split form,#reviews,details,footer {
+  background: linear-gradient(135deg,rgba(255,255,255,.77),rgba(237,225,207,.43))!important;
+  border: 1px solid rgba(255,255,255,.92);
+  box-shadow: 0 12px 40px #8064420c,inset 0 1px 0 #fff;
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px)
+}
+.tile,details,.btn {
+  transition: box-shadow .35s,transform .35s
+}
+.tile:hover,details:hover {
+  box-shadow: 0 12px 30px #a98b6026,inset 0 1px 0 white
+}
+.btn:hover {
+  transform: translateY(-2px)
+}
+.beauty-glow:before {
+  background: radial-gradient(ellipse 15% 9% at 51% 49%,#fff2d52e,transparent 100%),radial-gradient(ellipse 12% 8% at 75% 53%,#fff4dd26,transparent 100%);
+  animation: skin-glow 7s ease-in-out infinite alternate
+}
+.beauty-glow:after {
+  display: none
+}
+.beauty-glow svg {
+  display: none
+}
+.beauty-glow svg:nth-child(2),.beauty-glow svg:nth-child(4),.beauty-glow svg:nth-child(7) {
+  display: block;
+  width: calc(var(--s)*.75);
+  height: calc(var(--s)*.75);
+  filter: drop-shadow(0 0 5px #fff0c7);
+  animation-duration: 6.5s
+}
+@keyframes face-twinkle {
+  0%,100%,55% {
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(.45)
+  }
+  25% {
+    opacity: .65;
+    transform: translate(-50%,-50%) scale(1)
+  }
+}
+#floral-cursor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  overflow: hidden
+}
+#cursor-light {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle,#fff7e69c 0%,#e5c99a40 30%,transparent 70%);
+  transform: translate(-50%,-50%);
+  opacity: 0;
+  transition: opacity .35s;
+  mix-blend-mode: multiply
+}
+.cursor-bloom {
+  position: absolute;
+  animation: bloom-away 1.45s ease-out forwards;
+  color: #b69a72;
+  filter: drop-shadow(0 0 5px #fff5df)
+}
+@keyframes bloom-away {
+  0% {
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(.3)
+  }
+  20% {
+    opacity: .8
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.15)
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #floral-cursor {
+    display: none
+  }
+  .beauty-glow svg {
+    display: none!important
+  }
+  .beauty-glow:before {
+    animation: none;
+    opacity: .4
+  }
+}
+</style>
+  <div id="floral-cursor" aria-hidden="true">
+    <div id="cursor-light"></div>
+  </div>
+  <style>
+@media (any-pointer:coarse) {
+  #floral-cursor {
+    z-index: 1000;
+    transform: translateZ(0)
+  }
+  #cursor-light {
+    width: 190px;
+    height: 190px;
+    mix-blend-mode: normal;
+    background: radial-gradient(circle,rgba(255,249,224,.78),rgba(214,176,116,.32) 32%,transparent 72%);
+    transition: opacity .55s
+  }
+  .cursor-bloom {
+    color: #a88a5c
+  }
+  body {
+    background-attachment: scroll
+  }
+}
+</style>
+  <style>
+#floral-cursor {
+  display: none!important
+}
+#touch-floral {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translateZ(0)
+}
+#touch-floral .halo {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle,#fff9e8e8 0%,#e5c18b88 24%,#d3a56b33 48%,transparent 72%);
+  transform: translate(-50%,-50%);
+  opacity: 0;
+  transition: opacity .6s
+}
+#touch-floral .flower {
+  position: absolute;
+  color: #b18a50;
+  font-size: 26px;
+  text-shadow: 0 0 8px white;
+  animation: touchPetal 1.5s ease-out forwards
+}
+@keyframes touchPetal {
+  0% {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(.8)
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), -85px) rotate(65deg) scale(1.2)
+  }
+}
+</style>
+  <div id="touch-floral" aria-hidden="true">
+    <div class="halo"></div>
+  </div>
+  <script>
+(() => { const layer = document.getElementById('touch-floral'), halo = layer.firstElementChild; let x = 0, y = 0, last = 0, timer, active = false; function show(a, b, force = false) { x = a; y = b; halo.style.left = x + 'px'; halo.style.top = y + 'px'; halo.style.opacity = '1'; clearTimeout(timer); timer = setTimeout(() => halo.style.opacity = '0', 950); if (!force && Date.now() - last < 85)
+    return; last = Date.now(); if (layer.children.length > 35)
+    return; for (let i = 0; i < 2; i++) {
+    let f = document.createElement('span');
+    f.className = 'flower';
+    f.textContent = i ? '✧' : '❀';
+    f.style.left = (x + (i ? 15 : -15)) + 'px';
+    f.style.top = y + 'px';
+    f.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px');
+    layer.append(f);
+    setTimeout(() => f.remove(), 1550);
+} } const opt = { passive: true, capture: true }; document.addEventListener('touchstart', e => { active = true; show(e.touches[0].clientX, e.touches[0].clientY, true); }, opt); document.addEventListener('touchmove', e => { if (e.touches.length)
+    show(e.touches[0].clientX, e.touches[0].clientY); }, opt); document.addEventListener('touchend', () => { active = false; }, opt); document.addEventListener('touchcancel', () => { active = false; }, opt); window.addEventListener('scroll', () => { if (active)
+    show(x, y); }, opt); document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse')
+    show(e.clientX, e.clientY); }, opt); document.addEventListener('pointerdown', e => show(e.clientX, e.clientY, true), opt); })();
+</script>
+</html>
